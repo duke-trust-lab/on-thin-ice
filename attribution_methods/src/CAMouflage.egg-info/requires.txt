@@ -1,0 +1,9 @@
+torch
+torchvision
+ultralytics
+numpy
+opencv-python-headless
+grad-cam
+scikit-image
+scikit-learn
+Pillow

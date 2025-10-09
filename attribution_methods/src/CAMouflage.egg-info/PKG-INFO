@@ -1,0 +1,182 @@
+Metadata-Version: 2.4
+Name: CAMouflage
+Version: 0.1.0
+Summary: A library for visual explanations of object detection models in ecology.
+Author-email: Jiayi Zhou <nancyzhou36@gmail.com>
+Project-URL: Homepage, https://github.com/duke-trust-lab/CAMouflage
+Project-URL: Bug Tracker, https://github.com/duke-trust-lab/CAMouflage/issues
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Intended Audience :: Science/Research
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: torch
+Requires-Dist: torchvision
+Requires-Dist: ultralytics
+Requires-Dist: numpy
+Requires-Dist: opencv-python-headless
+Requires-Dist: grad-cam
+Requires-Dist: scikit-image
+Requires-Dist: scikit-learn
+Requires-Dist: Pillow
+Dynamic: license-file
+
+# 🎭 Camouflage: See What Your AI Sees
+
+Ever wonder how an AI model makes its decisions? How does it know the difference between ice and seal? Camouflage is a tool that helps you peek inside the "brain" of your computer vision AI to find out.
+
+Think of it like this: if your AI is looking at a picture of a seal, Camouflage creates a "heatmap" that shows you exactly what part of the image the AI is focusing on.
+
+It’s a tool for **Explainable AI (XAI)**, made simple.
+
+### What Can It Do?
+
+  * **Create Heatmaps:** Generate clear "heatmaps" that highlight the most important areas in an image for your AI model.
+  * **Works with Your Models:** Designed to work with popular and custom-trained YOLO models (the kind you might use to identify products, animals, or objects).
+  * **Multiple "Lenses":** Use different explanation methods (like `LayerCAM` and`LIME`) to get unique "lenses" into your model's thinking process.
+  * **Simple to Use:** You don't need to be an AI expert. If you have a model and an image, you can get an explanation in just a few steps.
+
+-----
+
+## Getting Started: A Step-by-Step Guide
+
+Follow these steps to get your first explanation in under 10 minutes.
+
+#### Prerequisite: Install Python
+
+If you don't have Python on your computer, you'll need to install it first.
+
+1.  Go to the official [Python website](https://www.python.org/downloads/).
+2.  Download the latest stable version (e.g., Python 3.11).
+3.  Run the installer and make sure to check the box that says **"Add Python to PATH"** during installation.
+
+#### Step 1: Open Your Computer's Command Line (Terminal)
+
+This is a simple application that lets you type commands.
+
+  * **On Windows:** Press the Windows key, type `cmd` or `powershell`, and press Enter.
+  * **On Mac:** Go to your `Applications` folder, then `Utilities`, and open the `Terminal` app.
+
+#### Step 2: Create a Project Folder
+
+Let's create a dedicated folder for this project. Type these commands into your terminal, pressing Enter after each one:
+
+```bash
+mkdir my_ai_explanations
+cd my_ai_explanations
+```
+
+#### Step 3: Install the Camouflage Library
+
+This one command downloads and installs the library and all its dependencies.
+
+```bash
+pip install git+https://github.com/duke-trust-lab/CAMouflage.git`
+```
+
+#### Step 4: Prepare Your Files
+
+Inside your `my_ai_explanations` folder, create two new folders:
+
+1.  `models`
+2.  `test_images`
+
+Now, place your files inside:
+
+  * Put your model file (e.g., `yolov9t.pt` or `best.pt`) into the `models` folder.
+  * Put an image you want to test (e.g., `seal_photo.jpg`) into the `test_images` folder.
+
+#### Step 5: Create Your Code File
+
+Open a simple text editor (like VS Code, Sublime Text, or even Notepad) and paste the code below. Save the file as `explain.py` inside your `my_ai_explanations` folder.
+
+**Make sure to change the `MODEL_FILENAME` and `IMAGE_FILENAME` to match your exact file names\!**
+
+```python
+# In explain.py
+
+from camouflage import Explainer
+import torch
+
+# --- 1. CONFIGURE YOUR FILES ---
+MODEL_FILENAME = "yolov9t.pt"  # Change this to your model's filename
+IMAGE_FILENAME = "seal_photo.jpg" # Change this to your image's filename
+# -----------------------------
+
+# --- 2. SETUP ---
+MODEL_PATH = f"models/{MODEL_FILENAME}"
+IMAGE_PATH = f"test_images/{IMAGE_FILENAME}"
+RESULTS_PATH = "results"
+
+# Auto-detect the best hardware on your computer (GPU or CPU)
+if torch.cuda.is_available():
+    DEVICE = "cuda"
+elif torch.backends.mps.is_available():
+    DEVICE = "mps"
+else:
+    DEVICE = "cpu"
+
+print(f"Using device: {DEVICE}")
+
+# --- 3. INITIALIZE THE EXPLAINER ---
+# This will load your model into memory.
+explainer = Explainer(model_path=MODEL_PATH, device=DEVICE)
+
+# --- 4. CHOOSE YOUR EXPLANATION METHOD ---
+# We'll use LayerCAM on one of the model's "layers" (layer 8 is a good start).
+# To see all possible layers, you can uncomment the line below:
+# explainer.adapter.print_model_structure()
+explainer.set_strategy(
+    "gradcam",
+    cam_method="layercam",
+    target_layer_names="model.model.8"
+)
+
+# --- 5. RUN AND SAVE THE EXPLANATION ---
+print(f"Generating explanation for {IMAGE_FILENAME}...")
+explainer.run(
+    source=IMAGE_PATH,
+    source_type="local",
+    save_path=f"{RESULTS_PATH}/explanation_output.png"
+)
+
+print(f"Success! Your explanation image has been saved to '{RESULTS_PATH}/explanation_output.png'")
+```
+
+#### Step 6: Run the Code\!
+
+Go back to your terminal window (which should still be in the `my_ai_explanations` directory) and run the script with this command:
+
+```bash
+python explain.py
+```
+
+#### Step 7: See Your Results\!
+
+A new folder named `results` will be created. Inside, you will find your output image `explanation_output.png`, showing you exactly what your model was looking at\!
+
+-----
+
+## Understanding the Output
+
+The output image has three parts:
+
+1.  **Original Prediction:** This shows your original image with a box around what the AI detected.
+2.  **Explanation Heatmap:** This is the "brain scan." Bright red and yellow areas are what the AI focused on most intensely. Cool blue areas are what it ignored.
+3.  **Explanation Overlay:** This combines the first two, showing the heatmap directly on top of your image so you can easily see the focus areas in context.
+
+-----
+
+## Going Further (For the Curious)
+
+Once you're comfortable with the basics, you can easily experiment:
+
+  * **Try Different Layers:** The AI's "brain" has many layers. Early layers see simple features (like colors and textures), while deeper layers see complex shapes (like a face or a car). In the `explain.py` script, try changing `target_layer_names="model.model.8"` to a different number (like `6` or `4`) to see how the explanation changes\!
+  * **Try Different Methods:** You can change `"gradcam"` in `set_strategy` to `"lime"` to get completely different kinds of explanations. LIME is especially interesting but can be much slower to run.
+
+## License
+
+This project is licensed under the MIT License.

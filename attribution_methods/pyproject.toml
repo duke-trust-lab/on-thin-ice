@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "CAMouflage"
+version = "0.1.0"
+authors = [
+  { name="Jiayi Zhou", email="nancyzhou36@gmail.com" },
+]
+description = "A library for visual explanations of object detection models in ecology."
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch",
+    "torchvision",
+    "ultralytics",
+    "numpy",
+    "opencv-python-headless", # Use headless for libraries
+    "grad-cam",
+    "scikit-image",
+    "scikit-learn",
+    "Pillow"
+]
+
+[project.urls]
+"Homepage" = "https://github.com/duke-trust-lab/CAMouflage" # Replace with your repo URL
+"Bug Tracker" = "https://github.com/duke-trust-lab/CAMouflage/issues" # Replace with your repo URL
