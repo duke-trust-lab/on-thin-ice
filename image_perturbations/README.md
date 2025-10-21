@@ -1,4 +1,4 @@
-# Traditional Counterfactuals
+# Traditional Image Perturbations
 
 A Python package for generating counterfactual explanations for object detection models using superpixel-based perturbations.
 
@@ -213,15 +213,9 @@ If you use this package in your research, please cite:
 
 ```bibtex
 @software{traditional_counterfactuals,
-  title={Traditional Counterfactuals: A Python package for generating counterfactual explanations for object detection models},
+  title={Traditional Image Perturbation: A Python package for generating counterfactual explanations for object detection models using superpixel-based perturbations},
   author={Günel Aghakishiyeva},
-  year={2024},
+  year={2025},
   url={repo_link}
 }
 ```
-
-## Acknowledgments
-
-- PyTorch team for the deep learning framework
-- scikit-image team for image processing tools
-- OpenCV team for computer vision utilities
