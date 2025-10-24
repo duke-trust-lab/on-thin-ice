@@ -1,6 +1,6 @@
 # on-thin-ice
 
-This is the code accompanying the paper "On Thin Ice: Towards Explainable Conservation Monitoring via Attribution and Perturbations".
+This is the code accompanying the paper "On Thin Ice: Towards Explainable Conservation Monitoring via Attribution and Perturbations". Code for explainability methods is available through \href{https://osf.io/tvebp/overview?view_only=5a05aab12bc641ec9a51382b7b60e72b}{Open Science Framework}.
 
 While artificial intelligence (AI) is a powerful tool for analyzing ecological imagery, its "black-box" nature can make it difficult to trust or interpret. This project provides practical tools for applying Explainable AI (XAI) to common computer vision tasks in ecology, helping to bridge the gap between model predictions and true ecological understanding.
 
